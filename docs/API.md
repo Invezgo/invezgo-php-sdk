@@ -46,7 +46,7 @@ Indonesia stock market data: lists, prices, charts, broker flow, shareholders, f
 | [`getIntradayIndex()`](#analysis-getintradayindex) | `GET /analysis/intraday-index/{code}` | Index Intraday Data | realtimeTtl |
 | [`getAdvanceChart()`](#analysis-getadvancechart) | `GET /analysis/chart/stock/{code}` | Stock Chart | realtimeTtl |
 | [`getIndexChart()`](#analysis-getindexchart) | `GET /analysis/chart/index/{code}` | Index Chart | realtimeTtl |
-| [`getMultiTimeChart()`](#analysis-getmultitimechart) | `GET /analysis/chart/multi-time/{code}` | Stock/Index Multi Timeframe Chart | realtimeTtl |
+| [`getMultiTimeChart()`](#analysis-getmultitimechart) | `GET /analysis/chart/multi-time/{code}` | Stock Multi Timeframe Chart | realtimeTtl |
 | [`getLargeOrders()`](#analysis-getlargeorders) | `GET /analysis/large-orders/{code}` | Stock Large Orders | realtimeTtl |
 | [`getCandleBrokers()`](#analysis-getcandlebrokers) | `GET /analysis/candle-brokers/{code}` | Stock Candle Brokers | ttl |
 | [`getFootprint()`](#analysis-getfootprint) | `GET /analysis/footprint/{code}` | Stock Footprint | realtimeTtl |
@@ -295,7 +295,7 @@ Get realtime/historical running trade transaction data for a specific stock code
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `$page` | `int\|null` | tidak | Nomor halaman, dimulai dari 1. Default: `1`. |
 | `$limit` | `int\|null` | tidak | Jumlah transaksi per halaman. Default: `50`. |
 | `$type` | `StockRunningTradeType\|string\|null` | tidak | Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. Default: `ALL`. |
@@ -447,20 +447,20 @@ Mengembalikan: `list<`[`IndexChartItem`](#model-indexchartitem)`>` · [contoh di
 <a id="analysis-getmultitimechart"></a>
 ### `analysis->getMultiTimeChart()`
 
-**Stock/Index Multi Timeframe Chart** — `GET /analysis/chart/multi-time/{code}` · realtime
+**Stock Multi Timeframe Chart** — `GET /analysis/chart/multi-time/{code}` · realtime
 
 ```php
 $client->analysis->getMultiTimeChart(string $code, string|\DateTimeInterface $from, string|\DateTimeInterface $to, Timeframe|string|null $timeframe = null): list<MultiTimeChartItem>
 ```
 
-Get multi-timeframe chart data for stocks or indexes.
+Get multi-timeframe chart data for stocks.
 
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
-| `$code` | `string` | ya | Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`. |
+| `$code` | `string` | ya | Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`. |
 | `$from` | `string\|\DateTimeInterface` | ya | Tanggal awal periode (`YYYY-MM-DD`). Harus lebih kecil atau sama dengan `to`. Batas data historis mengikuti `timeframe`. |
 | `$to` | `string\|\DateTimeInterface` | ya | Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`. |
-| `$timeframe` | `Timeframe\|string\|null` | tidak | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. Default: `D`. |
+| `$timeframe` | `Timeframe\|string\|null` | tidak | Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. Default: `D`. |
 
 Mengembalikan: `list<`[`MultiTimeChartItem`](#model-multitimechartitem)`>` · [contoh di Invezgo](https://invezgo.com/id/chart/BBCA)
 
@@ -478,7 +478,7 @@ Get large aggressive orders for one trading day: trades are grouped by the aggre
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Mengembalikan: [`LargeOrdersResponse`](#model-largeordersresponse) · [contoh di Invezgo](https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5)
 
@@ -496,7 +496,7 @@ Get the brokers behind the trades of one time window (e.g. one candle) on a trad
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `$timefrom` | `string` | ya | Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`). |
 | `$timeto` | `string` | ya | Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`. |
 
@@ -516,7 +516,7 @@ Get the footprint of one trading day: traded volume per minute per price, split 
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Mengembalikan: [`FootprintResponse`](#model-footprintresponse) · [contoh di Invezgo](https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5)
 
@@ -960,7 +960,7 @@ Get momentum chart data for real-time transaction analysis with HAKA HAKI detail
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `$range` | `int` | ya | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 | `$scope` | `MomentumChartScope\|string` | ya | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. |
 
@@ -980,7 +980,7 @@ Get intraday inventory chart data for transaction analysis with broker activity 
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `$range` | `int` | ya | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 | `$type` | `IntradayInventoryChartType\|string` | ya | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. |
 | `$total` | `int` | ya | Jumlah broker teratas yang ditampilkan. |
@@ -1005,7 +1005,7 @@ Get sankey chart data for crossing transaction visualization with broker flow de
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `$type` | `IntradayInventoryChartType\|string` | ya | Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham. |
 | `$buyer` | `Buyer\|string` | ya | Jenis investor di sisi pembeli: `ALL` = seluruh investor, `F` = asing, `D` = domestik. |
 | `$seller` | `Seller\|string` | ya | Jenis investor di sisi penjual: `ALL` = seluruh investor, `F` = asing, `D` = domestik. |
@@ -1027,7 +1027,7 @@ Get daily stock trading price transaction table with volume and frequency detail
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 
 Mengembalikan: `list<`[`PriceTableItem`](#model-pricetableitem)`>` · [contoh di Invezgo](https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5)
 
@@ -1045,7 +1045,7 @@ Get daily stock trading time transaction table with HAKA/HAKI volume (lots) and 
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. |
+| `$date` | `string\|\DateTimeInterface` | ya | Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). |
 | `$range` | `int` | ya | Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam. |
 
 Mengembalikan: `list<`[`TimeTableItem`](#model-timetableitem)`>` · [contoh di Invezgo](https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5)

@@ -19,7 +19,8 @@ final class Trade
      * @param int    $lot    Volume in lots.
      * @param int    $value  Value in Rupiah (price x lot x 100).
      * @param float  $change Price change against the previous close.
-     * @param string $side   "buy" (HAKA) or "sell" (HAKI).
+     * @param string|null $side "buy" (HAKA) or "sell" (HAKI); null on NG and TN, which have no aggressor.
+     * @param string $board  "RG" (regular), "NG" (negotiated) or "TN" (cash).
      */
     public function __construct(
         public readonly string $id,
@@ -29,7 +30,8 @@ final class Trade
         public readonly int $lot,
         public readonly int $value,
         public readonly float $change,
-        public readonly string $side,
+        public readonly ?string $side,
+        public readonly string $board = '',
     ) {
     }
 
@@ -46,7 +48,8 @@ final class Trade
             lot: Hydrate::int($data['lot'] ?? null) ?? 0,
             value: Hydrate::int($data['value'] ?? null) ?? 0,
             change: Hydrate::float($data['change'] ?? null) ?? 0.0,
-            side: Hydrate::string($data['side'] ?? null) ?? '',
+            side: Hydrate::string($data['side'] ?? null),
+            board: Hydrate::string($data['board'] ?? null) ?? '',
         );
     }
 }

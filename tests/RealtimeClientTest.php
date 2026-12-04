@@ -66,8 +66,10 @@ final class RealtimeClientTest extends \PHPUnit\Framework\TestCase
             ['type' => 'index', 'code' => 'Investor33', 'last' => 5221.553, 'change_pct' => 1.462,
                 'volume' => 20865566335, 'time' => '110512'],
             ['type' => 'trades', 'ts' => 1793240653184, 'data' => [
-                ['id' => '202610290000255958', 'time' => '092413', 'code' => 'ISAT', 'price' => 1465.0, 'lot' => 9,
+                ['id' => '202610290000255958', 'time' => '092413', 'code' => 'ISAT', 'board' => 'RG', 'price' => 1465.0, 'lot' => 9,
                     'value' => 1318500, 'change' => -105.0, 'side' => 'buy'],
+                ['id' => '202612040000552146', 'time' => '110430', 'code' => 'BBCA', 'board' => 'NG', 'price' => 5975.0, 'lot' => 56,
+                    'value' => 33460000, 'change' => 0.0, 'side' => null],
             ]],
         ]);
         $ws = $this->realtime([$socket]);
@@ -126,7 +128,8 @@ final class RealtimeClientTest extends \PHPUnit\Framework\TestCase
         self::assertSame(120, $lagged);
         self::assertEquals(new OrderbookMessage('BBCA', 'bid', [[9875, 120]], null), $orderbook);
         self::assertEquals(new TradesMessage(1793240653184, [
-            new Trade('202610290000255958', '092413', 'ISAT', 1465.0, 9, 1318500, -105.0, 'buy'),
+            new Trade('202610290000255958', '092413', 'ISAT', 1465.0, 9, 1318500, -105.0, 'buy', 'RG'),
+            new Trade('202612040000552146', '110430', 'BBCA', 5975.0, 56, 33460000, 0.0, null, 'NG'),
         ]), $trades);
         self::assertTrue($socket->closed);
         self::assertSame(1000, $closed);

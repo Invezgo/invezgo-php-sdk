@@ -686,10 +686,12 @@ final class AnalysisResource
      *   - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
      *   - avg_price: Average price (Rupiah); equals price when unavailable
      *
+     * Limited to data for the last 3 months
+     *
      * Route: `GET /analysis/running-trade/{code}` — cached (`realtimeTtl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @param int|null $page Nomor halaman, dimulai dari 1. Default: `1`.
      * @param int|null $limit Jumlah transaksi per halaman. Default: `50`.
      * @param StockRunningTradeType|string|null $type Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. Default: `ALL`.
@@ -1115,9 +1117,9 @@ final class AnalysisResource
     }
 
     /**
-     * Stock/Index Multi Timeframe Chart
+     * Stock Multi Timeframe Chart
      *
-     * Get multi-timeframe chart data for stocks or indexes.
+     * Get multi-timeframe chart data for stocks.
      *
      * Response:
      * - date: Candle start time (WIB (UTC+7) DateTime, e.g. 2026-10-16T09:01:00.000Z = 16 Oct 2026 09:01 WIB; the Z suffix does not mean UTC, do not convert the time zone)
@@ -1129,7 +1131,6 @@ final class AnalysisResource
      *
      * Supports:
      * - Stocks (e.g., BBCA, BBRI, TLKM)
-     * - Indexes (e.g., COMPOSITE, LQ45, IDX30)
      *
      * Available Timeframes & Limitations:
      * - 1: 1 minute (Limitation: Last 3 Months)
@@ -1151,10 +1152,10 @@ final class AnalysisResource
      *
      * Route: `GET /analysis/chart/multi-time/{code}` — cached (`realtimeTtl`).
      *
-     * @param string $code Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`.
+     * @param string $code Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`.
      * @param string|\DateTimeInterface $from Tanggal awal periode (`YYYY-MM-DD`). Harus lebih kecil atau sama dengan `to`. Batas data historis mengikuti `timeframe`.
      * @param string|\DateTimeInterface $to Tanggal akhir periode (`YYYY-MM-DD`). Harus lebih besar atau sama dengan `from`.
-     * @param Timeframe|string|null $timeframe Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, default `D`; harus huruf kapital. Default: `D`.
+     * @param Timeframe|string|null $timeframe Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, `D`/`W`/`M` = 24 bulan. Opsional, default `D`; harus huruf kapital. Default: `D`.
      * @return list<MultiTimeChartItem>
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -1202,13 +1203,12 @@ final class AnalysisResource
      *
      * Update: Real-time
      *
-     * Limited to data for the last 2 years
-     * Initial Data: 2010-01-01 [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/large-orders/{code}` — cached (`realtimeTtl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @return LargeOrdersResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -1252,13 +1252,12 @@ final class AnalysisResource
      *
      * Update: Real-time
      *
-     * Limited to data for the last 2 years
-     * Initial Data: 2010-01-01 [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/candle-brokers/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @param string $timefrom Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`).
      * @param string $timeto Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`.
      * @return CandleBrokersResponse
@@ -1307,13 +1306,12 @@ final class AnalysisResource
      *
      * Update: Real-time
      *
-     * Limited to data for the last 2 years
-     * Initial Data: 2010-01-01 [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/footprint/{code}` — cached (`realtimeTtl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @return FootprintResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -2694,13 +2692,12 @@ final class AnalysisResource
      *
      * Update: Real-time
      *
-     * Limited to data for the last 2 years
-     * Initial Data: 2010-01-01 [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/momentum-chart/{code}` — cached (`realtimeTtl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @param int $range Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam.
      * @param MomentumChartScope|string $scope Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham.
      * @return list<MomentumChartItem>
@@ -2752,13 +2749,12 @@ final class AnalysisResource
      *
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
-     * Limited to data for the last 2 years
-     * Initial Data: Past 2 months [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/intraday-inventory-chart/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @param int $range Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam.
      * @param IntradayInventoryChartType|string $type Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham.
      * @param int $total Jumlah broker teratas yang ditampilkan.
@@ -2818,13 +2814,12 @@ final class AnalysisResource
      *
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
-     * Limited to data for the last 2 years
-     * Initial Data: Past 2 months [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/sankey-chart/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @param IntradayInventoryChartType|string $type Basis perhitungan: `value` = nilai transaksi (Rupiah), `volume` = jumlah lembar saham.
      * @param Buyer|string $buyer Jenis investor di sisi pembeli: `ALL` = seluruh investor, `F` = asing, `D` = domestik.
      * @param Seller|string $seller Jenis investor di sisi penjual: `ALL` = seluruh investor, `F` = asing, `D` = domestik.
@@ -2874,13 +2869,12 @@ final class AnalysisResource
      *
      * Update: Real-time
      *
-     * Limited to data for the last 2 years
-     * Initial Data: Past 2 months [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/price-table/{code}` — cached (`realtimeTtl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @return list<PriceTableItem>
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -2918,13 +2912,12 @@ final class AnalysisResource
      *
      * Update: Real-time
      *
-     * Limited to data for the last 2 years
-     * Initial Data: Past 2 months [ENTERPRISE]
+     * Limited to data for the last 3 months
      *
      * Route: `GET /analysis/time-table/{code}` — cached (`realtimeTtl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.
+     * @param string|\DateTimeInterface $date Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422).
      * @param int $range Interval waktu dalam menit, mis. `5` untuk per 5 menit atau `60` untuk per jam.
      * @return list<TimeTableItem>
      *

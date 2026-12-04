@@ -401,7 +401,7 @@ $ws = $client->realtime();
 
 $ws->onTrades(function (TradesMessage $msg) {
     foreach ($msg->data as $trade) {
-        echo $trade->code, ' ', $trade->price, ' ', $trade->lot, ' ', $trade->side, PHP_EOL;
+        echo $trade->code, ' ', $trade->price, ' ', $trade->lot, ' ', $trade->side ?? '-', PHP_EOL;
     }
 })->onOrderbook(function (OrderbookMessage $msg) {
     echo $msg->code, ' ', $msg->side, ' ', count($msg->levels), ' level', PHP_EOL;
