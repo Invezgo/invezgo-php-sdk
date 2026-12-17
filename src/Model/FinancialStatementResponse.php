@@ -15,7 +15,7 @@ final class FinancialStatementResponse implements \JsonSerializable
 {
     /**
      * @param list<FinancialStatementRows>|null $rows Hierarchical statement accounts (BS/IS/CF per `statement`) ordered by display_order; accounts whose values are all 0 are omitted; null when no account has a value
-     * @param list<FinancialStatementColumns>|null $columns Report periods, latest first, at most `limit` (default 8); null when the company has no report for the selection
+     * @param list<FinancialStatementColumns>|null $columns Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
      */
     public function __construct(
         public readonly ?array $rows = null,

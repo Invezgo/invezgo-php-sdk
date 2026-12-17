@@ -233,6 +233,8 @@ final class AnalysisResource
      *
      * Update: Every time there is a UMA announcement from the Indonesia Stock Exchange
      *
+     * Limited to data for the last 2 years
+     *
      * Route: `GET /analysis/uma` — cached (`ttl`).
      *
      * @param int|null $page Nomor halaman, dimulai dari 1. Default: `1`.
@@ -279,6 +281,8 @@ final class AnalysisResource
      *   - active: true while the suspension is still in effect (end_date is null)
      *
      * Update: Every time there is a suspension or suspension-lift announcement from the Indonesia Stock Exchange
+     *
+     * Limited to data for the last 2 years (suspensions still active or ended within the last 2 years are included)
      *
      * Route: `GET /analysis/suspend` — cached (`ttl`).
      *
@@ -685,6 +689,8 @@ final class AnalysisResource
      *   - seller_dom: Seller investor type (D = domestic, F = foreign)
      *   - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
      *   - avg_price: Average price (Rupiah); equals price when unavailable
+     *
+     * Today's complete running trade data is available from 18:00 WIB
      *
      * Limited to data for the last 3 months
      *
@@ -1693,7 +1699,7 @@ final class AnalysisResource
      * Route: `GET /analysis/shareholder/ksei/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param int $range Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan.
+     * @param int $range Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan.
      * @return list<ShareholderKSEIItem>
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -1814,7 +1820,7 @@ final class AnalysisResource
      * Route: `GET /analysis/shareholder/classification/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param int $range Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan.
+     * @param int $range Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan.
      * @return list<ShareholderClassificationItem>
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -1984,7 +1990,7 @@ final class AnalysisResource
      * Route: `GET /analysis/free-float/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param int $range Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan.
+     * @param int $range Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan.
      * @return list<FreeFloatItem>
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -2030,7 +2036,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/summary/stock/{code}` — cached (`ttl`).
      *
@@ -2090,7 +2096,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/summary/broker/{code}` — cached (`ttl`).
      *
@@ -2324,7 +2330,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/stalker/broker/{broker}/{stock}` — cached (`ttl`).
      *
@@ -2387,7 +2393,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/stalker/list/{code}` — cached (`ttl`).
      *
@@ -2438,7 +2444,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/summary-chart/stock/{code}` — cached (`ttl`).
      *
@@ -2489,7 +2495,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/summary-chart/broker/{code}` — cached (`ttl`).
      *
@@ -2551,7 +2557,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/inventory-chart/stock/{code}` — cached (`ttl`).
      *
@@ -2626,7 +2632,7 @@ final class AnalysisResource
      * Update: End of Day (EOD) every day at 18:00 WIB
      *
      * Limited to data for the last 2 years
-     * Initial Data: 2016-01-01 [ENTERPRISE]
+     * Initial Data: 2010-01-01 [ENTERPRISE]
      *
      * Route: `GET /analysis/inventory-chart/broker/{code}` — cached (`ttl`).
      *
@@ -3002,7 +3008,7 @@ final class AnalysisResource
      * Route: `GET /analysis/price-seasonality/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param int $range Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20.
+     * @param int $range Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2).
      * @return list<PriceSeasonalityItem>
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3384,7 +3390,7 @@ final class AnalysisResource
      * Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end.
      *
      * Response:
-     * - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+     * - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
      *   - label: Period label, e.g. "Q2 2025" or "FY 2024"
      *   - year: Fiscal year
      *   - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -3410,8 +3416,8 @@ final class AnalysisResource
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
      * @param Statement|string $statement Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow).
-     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.
-     * @param int|null $limit Jumlah periode laporan terakhir yang ditampilkan. Default: `8`.
+     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.
+     * @param int|null $limit Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2).
      * @return FinancialStatementResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3449,7 +3455,7 @@ final class AnalysisResource
      * Response:
      * - account_id: Charted account ID (matches the `account` parameter); null if the account is not found
      * - name: Financial statement account name; null if the account is not found
-     * - points: Data points per period from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+     * - points: Data points per period from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
      *   - date: Report period end date (YYYY-MM-DD format)
      *   - label: Period label, e.g. "Q2 2025" or "FY 2024"
      *   - amount: Account value for that period including rolled-up sub-accounts (Rupiah; 0 if no data)
@@ -3463,9 +3469,9 @@ final class AnalysisResource
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
      * @param Statement|string $statement Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow).
-     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.
+     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.
      * @param string $account ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0.
-     * @param int|null $limit Jumlah periode laporan terakhir yang ditampilkan. Default: `8`.
+     * @param int|null $limit Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2).
      * @return FinancialStatementChartResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3503,7 +3509,7 @@ final class AnalysisResource
      * The source is the issuer's official IDX financial report, which is cumulative from the start of the fiscal year (year to date): Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months. Statistics ending in (Quarter) use a single quarter: income statement and cash flow items = the cumulative report less the previous quarter's cumulative report, balance sheet items = period-end balances. (TTM) = trailing 12 months, (Annualised) = year to date annualised.
      *
      * Response:
-     * - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+     * - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
      *   - label: Period label, e.g. "Q2 2025" or "FY 2024"
      *   - year: Fiscal year
      *   - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -3524,8 +3530,8 @@ final class AnalysisResource
      * Route: `GET /analysis/keystat/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.
-     * @param int|null $limit Jumlah periode terakhir yang ditampilkan. Default: `8`.
+     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.
+     * @param int|null $limit Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2).
      * @return KeystatResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3573,9 +3579,9 @@ final class AnalysisResource
      * Route: `GET /analysis/keystat-chart/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.
+     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.
      * @param string $name Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`.
-     * @param int|null $limit Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. Default: `8`.
+     * @param int|null $limit Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2).
      * @return KeystatChartResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3661,8 +3667,8 @@ final class AnalysisResource
      * Route: `GET /analysis/flow-of-funds/{code}` — cached (`ttl`).
      *
      * @param string $code Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.
-     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.
-     * @param int|null $limit Jumlah periode terakhir yang ditampilkan. Default: `8`.
+     * @param FinancialStatementType|string $type Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.
+     * @param int|null $limit Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2).
      * @return FlowOfFundsResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3700,6 +3706,8 @@ final class AnalysisResource
      *   - code: Stock or instrument code (e.g. BBCA, INET-W)
      *   - type: Corporate action type (IPO, PUBLIC_EXPOSE, RUPS_SCHEDULE, RUPS_RESULT, DIVIDEND, RIGHT, WARRANT, BONUS, SPLIT, REVERSE, CONVERTION)
      *   - payload: Type-specific details as published by the exchange (keys vary per type, e.g. ExDate, DistDate, TradingPeriodStart; values are strings)
+     *
+     * Limited to data for the last 2 years
      *
      * Route: `GET /analysis/calendar` — cached (`ttl`).
      *
@@ -3750,11 +3758,15 @@ final class AnalysisResource
      *
      * Update: Follows the latest news posts
      *
+     * Limited to data for the last 2 years
+     *
      * Route: `GET /analysis/news` — cached (`ttl`).
      *
      * @param int|null $page Nomor halaman, dimulai dari 1. Default: `1`.
      * @param int|null $limit Jumlah data per halaman, 1-100. Default: `20`.
      * @param string|null $code Filter kode saham, mis. `BBCA` (opsional).
+     * @param string|\DateTimeInterface|null $from Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`.
+     * @param string|\DateTimeInterface|null $to Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir.
      * @return NewsResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3763,6 +3775,8 @@ final class AnalysisResource
         ?int $page = null,
         ?int $limit = null,
         ?string $code = null,
+        string|\DateTimeInterface|null $from = null,
+        string|\DateTimeInterface|null $to = null,
     ): NewsResponse {
         $data = $this->transport->request(
             'GET',
@@ -3772,6 +3786,8 @@ final class AnalysisResource
                 'page' => $page,
                 'limit' => $limit,
                 'code' => $code,
+                'from' => $from,
+                'to' => $to,
             ],
             null,
             'default',
@@ -3803,12 +3819,16 @@ final class AnalysisResource
      *
      * Update: Follows the latest report posts
      *
+     * Limited to data for the last 2 years
+     *
      * Route: `GET /analysis/disclosure` — cached (`ttl`).
      *
      * @param int|null $page Nomor halaman, dimulai dari 1. Default: `1`.
      * @param int|null $limit Jumlah data per halaman, 1-100. Default: `20`.
      * @param string|null $code Filter kode saham, mis. `BBCA` (opsional).
      * @param DisclosureType|string|null $type Filter tipe laporan (opsional, huruf besar/kecil bebas).
+     * @param string|\DateTimeInterface|null $from Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`.
+     * @param string|\DateTimeInterface|null $to Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir.
      * @return DisclosureResponse
      *
      * @throws InvezgoException On API, rate-limit or connection errors.
@@ -3818,6 +3838,8 @@ final class AnalysisResource
         ?int $limit = null,
         ?string $code = null,
         DisclosureType|string|null $type = null,
+        string|\DateTimeInterface|null $from = null,
+        string|\DateTimeInterface|null $to = null,
     ): DisclosureResponse {
         $data = $this->transport->request(
             'GET',
@@ -3828,6 +3850,8 @@ final class AnalysisResource
                 'limit' => $limit,
                 'code' => $code,
                 'type' => $type,
+                'from' => $from,
+                'to' => $to,
             ],
             null,
             'default',

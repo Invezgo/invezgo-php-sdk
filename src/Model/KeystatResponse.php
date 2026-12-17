@@ -15,7 +15,7 @@ final class KeystatResponse implements \JsonSerializable
 {
     /**
      * @param list<KeystatRows>|null $rows Key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null when none has a value
-     * @param list<KeystatColumns>|null $columns Report periods, latest first, at most `limit` (default 8); null when the company has no data for the selection
+     * @param list<KeystatColumns>|null $columns Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no data for the selection
      */
     public function __construct(
         public readonly ?array $rows = null,

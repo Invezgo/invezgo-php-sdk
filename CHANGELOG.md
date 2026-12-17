@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-17
+
+### Added
+- News and disclosure: optional `from` and `to` on the news and disclosure params (`YYYY-MM-DD`, WIB, inclusive) to filter by date range, up to 2 years back.
+
+### Removed
+- Financial statement, financial statement chart, keystat, keystat chart and flow of funds: `FinancialStatementType::Q4`. The API supports `FY`, `Q` and `Q1`–`Q3` only.
+
+### Changed
+- Regenerated from the latest OpenAPI spec. Documentation only:
+  - Financial statement, keystat and their charts: `limit` defaults to 2 for `FY` and `Q1`–`Q3` (max 2, last 2 years); `type=Q` keeps default and max 8.
+  - Running trade: `limit` allows up to 1000 rows per page (was 500); today's complete data is available from 18:00 WIB.
+  - Shareholder KSEI, shareholder classification and free float: `range` is at most 24 months (was 36).
+  - Price seasonality: `range` is effectively capped at 2 years.
+  - News, disclosure, suspend, UMA, calendar and broker/stock summaries: data is limited to the last 2 years.
+- Realtime endpoints are now marked with an OpenAPI badge instead of a `[REALTIME]` summary prefix; their cache tier is unchanged.
+
 ## [2.5.0] - 2026-12-04
 
 ### Added

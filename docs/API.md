@@ -659,7 +659,7 @@ Get shareholder data based on KSEI classification (foreign and domestic investor
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$range` | `int` | ya | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `$range` | `int` | ya | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 Mengembalikan: `list<`[`ShareholderKSEIItem`](#model-shareholderkseiitem)`>` · [contoh di Invezgo](https://invezgo.com/id/analysis/shareholder/BBCA)
 
@@ -677,7 +677,7 @@ Get complete shareholder data with all investor classifications for a specific p
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$range` | `int` | ya | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `$range` | `int` | ya | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 Mengembalikan: `list<`[`ShareholderClassificationItem`](#model-shareholderclassificationitem)`>`
 
@@ -712,7 +712,7 @@ Get the issuer's monthly free float share data for a specific period.
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$range` | `int` | ya | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `$range` | `int` | ya | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 Mengembalikan: `list<`[`FreeFloatItem`](#model-freefloatitem)`>`
 
@@ -1081,7 +1081,7 @@ Get monthly stock price change table with seasonality analysis for a specific pe
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$range` | `int` | ya | Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20. |
+| `$range` | `int` | ya | Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2). |
 
 Mengembalikan: `list<`[`PriceSeasonalityItem`](#model-priceseasonalityitem)`>` · [contoh di Invezgo](https://invezgo.com/id/analysis/performance/BBCA)
 
@@ -1225,8 +1225,8 @@ Get company financial statement data based on report type and specific period.
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 | `$statement` | `Statement\|string` | ya | Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). |
-| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `$limit` | `int\|null` | tidak | Jumlah periode laporan terakhir yang ditampilkan. Default: `8`. |
+| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `$limit` | `int\|null` | tidak | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Mengembalikan: [`FinancialStatementResponse`](#model-financialstatementresponse) · [contoh di Invezgo](https://invezgo.com/id/analysis/finace/BBCA?statement=BS&type=Q&limit=10)
 
@@ -1245,9 +1245,9 @@ Get chart data for financial statement visualization for a specific period.
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 | `$statement` | `Statement\|string` | ya | Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). |
-| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
+| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
 | `$account` | `string` | ya | ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0. |
-| `$limit` | `int\|null` | tidak | Jumlah periode laporan terakhir yang ditampilkan. Default: `8`. |
+| `$limit` | `int\|null` | tidak | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Mengembalikan: [`FinancialStatementChartResponse`](#model-financialstatementchartresponse) · [contoh di Invezgo](https://invezgo.com/id/analysis/finace/BBCA?statement=BS&type=Q&limit=10)
 
@@ -1265,8 +1265,8 @@ Get key statistics and important financial metrics of a company for a specific p
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `$limit` | `int\|null` | tidak | Jumlah periode terakhir yang ditampilkan. Default: `8`. |
+| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `$limit` | `int\|null` | tidak | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Mengembalikan: [`KeystatResponse`](#model-keystatresponse) · [contoh di Invezgo](https://invezgo.com/id/analysis/finace/BBCA?statement=BS&type=Q&limit=10)
 
@@ -1284,9 +1284,9 @@ Get chart data for key statistics visualization for a specific period.
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
+| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
 | `$name` | `string` | ya | Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. |
-| `$limit` | `int\|null` | tidak | Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. Default: `8`. |
+| `$limit` | `int\|null` | tidak | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Mengembalikan: [`KeystatChartResponse`](#model-keystatchartresponse) · [contoh di Invezgo](https://invezgo.com/id/analysis/finace/BBCA?statement=BS&type=Q&limit=10)
 
@@ -1304,8 +1304,8 @@ Get a company's income statement flow of funds (Sankey) per period: revenue by p
 | Parameter | Tipe | Wajib | Keterangan |
 |---|---|---|---|
 | `$code` | `string` | ya | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `$limit` | `int\|null` | tidak | Jumlah periode terakhir yang ditampilkan. Default: `8`. |
+| `$type` | `FinancialStatementType\|string` | ya | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `$limit` | `int\|null` | tidak | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Mengembalikan: [`FlowOfFundsResponse`](#model-flowoffundsresponse)
 
@@ -1335,7 +1335,7 @@ Mengembalikan: [`CalendarResponse`](#model-calendarresponse)
 **Stock News** — `GET /analysis/news`
 
 ```php
-$client->analysis->getNews(?int $page = null, ?int $limit = null, ?string $code = null): NewsResponse
+$client->analysis->getNews(?int $page = null, ?int $limit = null, ?string $code = null, string|\DateTimeInterface|null $from = null, string|\DateTimeInterface|null $to = null): NewsResponse
 ```
 
 Get the stock news listing (NEWS-category posts).
@@ -1345,6 +1345,8 @@ Get the stock news listing (NEWS-category posts).
 | `$page` | `int\|null` | tidak | Nomor halaman, dimulai dari 1. Default: `1`. |
 | `$limit` | `int\|null` | tidak | Jumlah data per halaman, 1-100. Default: `20`. |
 | `$code` | `string\|null` | tidak | Filter kode saham, mis. `BBCA` (opsional). |
+| `$from` | `string\|\DateTimeInterface\|null` | tidak | Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. |
+| `$to` | `string\|\DateTimeInterface\|null` | tidak | Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. |
 
 Mengembalikan: [`NewsResponse`](#model-newsresponse)
 
@@ -1354,7 +1356,7 @@ Mengembalikan: [`NewsResponse`](#model-newsresponse)
 **Stock Disclosure Information** — `GET /analysis/disclosure`
 
 ```php
-$client->analysis->getDisclosure(?int $page = null, ?int $limit = null, ?string $code = null, DisclosureType|string|null $type = null): DisclosureResponse
+$client->analysis->getDisclosure(?int $page = null, ?int $limit = null, ?string $code = null, DisclosureType|string|null $type = null, string|\DateTimeInterface|null $from = null, string|\DateTimeInterface|null $to = null): DisclosureResponse
 ```
 
 Get the IDX disclosure listing.
@@ -1365,6 +1367,8 @@ Get the IDX disclosure listing.
 | `$limit` | `int\|null` | tidak | Jumlah data per halaman, 1-100. Default: `20`. |
 | `$code` | `string\|null` | tidak | Filter kode saham, mis. `BBCA` (opsional). |
 | `$type` | `DisclosureType\|string\|null` | tidak | Filter tipe laporan (opsional, huruf besar/kecil bebas). |
+| `$from` | `string\|\DateTimeInterface\|null` | tidak | Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. |
+| `$to` | `string\|\DateTimeInterface\|null` | tidak | Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. |
 
 Mengembalikan: [`DisclosureResponse`](#model-disclosureresponse)
 
@@ -4037,7 +4041,7 @@ Financial statement table: period columns and account rows
 | Field | Tipe | Keterangan |
 |---|---|---|
 | `rows` | `list<`[`FinancialStatementRows`](#model-financialstatementrows)`>\|null` | Hierarchical statement accounts (BS/IS/CF per `statement`) ordered by display_order; accounts whose values are all 0 are omitted; null when no account has a value |
-| `columns` | `list<`[`FinancialStatementColumns`](#model-financialstatementcolumns)`>\|null` | Report periods, latest first, at most `limit` (default 8); null when the company has no report for the selection |
+| `columns` | `list<`[`FinancialStatementColumns`](#model-financialstatementcolumns)`>\|null` | Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection |
 
 <a id="model-financialstatementrows"></a>
 ### `FinancialStatementRows`
@@ -4079,7 +4083,7 @@ Single-account time series from the financial statement
 | Field | Tipe | Keterangan |
 |---|---|---|
 | `name` | `string\|null` | Account name; null when `account` is not found in the statement |
-| `points` | `list<`[`FinancialStatementChartPoints`](#model-financialstatementchartpoints)`>\|null` | Data points per period, latest first, at most `limit` (default 8); null when the company has no report for the selection |
+| `points` | `list<`[`FinancialStatementChartPoints`](#model-financialstatementchartpoints)`>\|null` | Data points per period, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection |
 | `account_id` | `string\|null` | Charted account ID (echoes `account`); null when not found |
 
 <a id="model-financialstatementchartpoints"></a>
@@ -4099,7 +4103,7 @@ Key statistics table: period columns and statistic rows
 | Field | Tipe | Keterangan |
 |---|---|---|
 | `rows` | `list<`[`KeystatRows`](#model-keystatrows)`>\|null` | Key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null when none has a value |
-| `columns` | `list<`[`KeystatColumns`](#model-keystatcolumns)`>\|null` | Report periods, latest first, at most `limit` (default 8); null when the company has no data for the selection |
+| `columns` | `list<`[`KeystatColumns`](#model-keystatcolumns)`>\|null` | Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no data for the selection |
 
 <a id="model-keystatrows"></a>
 ### `KeystatRows`
@@ -5168,7 +5172,7 @@ Parameter enum menerima instance enum **atau** string biasa.
 - `Invezgo\Enum\DisclosureType` (`type`): `Shareholder` = `shareholder`, `Financial` = `financial`, `Rups` = `rups`, `VolatilityExplanation` = `volatility_explanation`, `PressRelease` = `press_release`, `PublicExpose` = `public_expose`, `RightIssue` = `right_issue`, `Dividen` = `dividen`, `AdPublication` = `ad_publication`, `UseOfProceeds` = `use_of_proceeds`, `ExchangeClarification` = `exchange_clarification`, `TradingSuspension` = `trading_suspension`, `OperationalReport` = `operational_report`, `AnnualReport` = `annual_report`, `FinancialInfo` = `financial_info`, `Rating` = `rating`, `StructuredWarrant` = `structured_warrant`, `Bond` = `bond`, `Management` = `management`, `Buyback` = `buyback`, `Ownership` = `ownership`, `CapitalAction` = `capital_action`, `PublicOffering` = `public_offering`, `MaterialTransaction` = `material_transaction`, `Agreement` = `agreement`, `CorporateGroup` = `corporate_group`, `ArticlesIdentity` = `articles_identity`, `Legal` = `legal`, `MaterialInfo` = `material_info`, `Other` = `other`
 - `Invezgo\Enum\FilterColumn` (`filter_column`): `Change` = `change`, `Value` = `value`, `Volume` = `volume`, `Ratio` = `ratio`
 - `Invezgo\Enum\FilterOperator` (`filter_operator`): `Lt` = `<`, `Gt` = `>`, `Eq` = `=`, `Gte` = `>=`, `Lte` = `<=`, `Neq` = `!=`
-- `Invezgo\Enum\FinancialStatementType` (`type`): `FY` = `FY`, `Q` = `Q`, `Q1` = `Q1`, `Q2` = `Q2`, `Q3` = `Q3`, `Q4` = `Q4`
+- `Invezgo\Enum\FinancialStatementType` (`type`): `FY` = `FY`, `Q` = `Q`, `Q1` = `Q1`, `Q2` = `Q2`, `Q3` = `Q3`
 - `Invezgo\Enum\Indicator` (`indicator`): `Bdm` = `bdm`, `Foreign` = `foreign`, `Ratio` = `ratio`, `Ritel` = `ritel`, `Freq` = `freq`, `Lpm` = `lpm`, `CorrF` = `corr_f`, `ParF` = `par_f`, `Intensity` = `intensity`, `VolRatio` = `vol_ratio`
 - `Invezgo\Enum\Interval` (`interval`): `Daily` = `daily`, `Weekly` = `weekly`
 - `Invezgo\Enum\IntradayInventoryChartType` (`type`): `Value` = `value`, `Volume` = `volume`

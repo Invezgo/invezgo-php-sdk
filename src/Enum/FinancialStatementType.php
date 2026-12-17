@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Invezgo\Enum;
 
 /**
- * Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.
+ * Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.
  *
  * Value of the `type` parameter. Used by: analysis->getFinancialStatement(), analysis->getFinancialStatementChart(), analysis->getFlowOfFunds(), analysis->getKeystat(), analysis->getKeystatChart().
  */
@@ -18,5 +18,4 @@ enum FinancialStatementType: string
     case Q1 = 'Q1';
     case Q2 = 'Q2';
     case Q3 = 'Q3';
-    case Q4 = 'Q4';
 }

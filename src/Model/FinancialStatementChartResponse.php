@@ -15,7 +15,7 @@ final class FinancialStatementChartResponse implements \JsonSerializable
 {
     /**
      * @param string|null $name Account name; null when `account` is not found in the statement
-     * @param list<FinancialStatementChartPoints>|null $points Data points per period, latest first, at most `limit` (default 8); null when the company has no report for the selection
+     * @param list<FinancialStatementChartPoints>|null $points Data points per period, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
      * @param string|null $account_id Charted account ID (echoes `account`); null when not found
      */
     public function __construct(
